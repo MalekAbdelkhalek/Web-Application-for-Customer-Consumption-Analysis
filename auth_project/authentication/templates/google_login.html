@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Google Login Test</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    window.onload = function () {
+      window.handleCredentialResponse = function (response) {
+        const id_token = response.credential;
+        console.log("🔑 Google ID Token:", id_token);
+
+        fetch('/api/admin/login/google/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: id_token })
+        })
+        .then(res => res.json())
+        .then(data => {
+          console.log("✅ Server response:", data);
+          alert("Login success!");
+        })
+        .catch(err => {
+          console.error("❌ Error:", err);
+          alert("Login failed");
+        });
+      };
+    };
+  </script>
+</head>
+<body>
+  <h1>Login with Google</h1>
+
+  <div id="g_id_onload"
+       data-client_id="471583841026-aur19q95dptdbgsk55eckvf3t7v7p2ul.apps.googleusercontent.com"
+       data-callback="handleCredentialResponse"
+       data-auto_prompt="false"
+       data-login_uri="http://localhost:8000/api/admin/login/google/" >
+  </div>
+
+  <div class="g_id_signin"
+       data-type="standard"
+       data-size="large"
+       data-theme="outline">
+  </div>
+</body>
+</html>

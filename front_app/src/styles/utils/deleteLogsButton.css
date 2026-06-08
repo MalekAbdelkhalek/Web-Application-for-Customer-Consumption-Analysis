@@ -1,0 +1,31 @@
+.delete-all-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3);
+}
+
+.delete-all-container:hover {
+  background: linear-gradient(135deg, #ff3838 0%, #ff2d2d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+.delete-all-container:active {
+  transform: translateY(0);
+}
+
+.delete-all-icon {
+  font-size: 16px;
+}
+
+.delete-all-text {
+  font-size: 14px;
+  font-weight: 500;
+}

@@ -1,0 +1,174 @@
+.store-dashboard {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-x: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  background: transparent; /* Make sure it’s transparent so ::before is visible */
+  z-index: 1; /* Ensure it's above ::before */
+}
+
+.store-dashboard::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 30;
+  width: 100%; /* extend beyond width */
+  height: 100%;
+  background-image: url('../../assets/images/PDG de Magasin.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px);
+  opacity: 1;
+  z-index: -1;
+  pointer-events: none; /* So background doesn’t block interaction */
+}
+
+/* Store Header Styles */
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  position: relative; /* For absolute positioning of children */
+  width: 100%;
+}
+
+.left-group {
+  position: absolute;
+  left: 0;
+  z-index: 2; /* Ensure it stays above other elements */
+}
+
+.center-group {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .store-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .left-group {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 1rem;
+  }
+  
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 1.5rem;
+  margin-top: 5rem;
+  z-index: 1;
+}
+
+.store-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 4px solid rgba(217, 95, 13, 0.9);;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.store-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.store-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.store-name {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  display: block;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.store-detail {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  color: #555;
+}
+
+.label {
+  margin-right: 10px;
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+.value {
+  font-size: 1rem;
+  color: #4a5568;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e0 50%, #e2e8f0 100%);
+  margin: 1rem 0;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.icon-group {
+  display: flex;
+  gap: 15px;
+}
+
+.icon {
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.icon:hover {
+  transform: scale(1.15);
+}
+
+.icon:first-child:hover {
+  background-color: rgba(0, 110, 9, 0.1);
+}
+
+.icon:last-child:hover {
+  background-color: rgba(137, 0, 0, 0.1);
+}
+
+
+
+
+

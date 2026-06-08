@@ -1,0 +1,13 @@
+.user-avatar {
+  display: flex;
+  justify-content: center;
+}
+.avatar-icon {
+  font-size: 5rem; 
+  color: #4299e1; 
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+

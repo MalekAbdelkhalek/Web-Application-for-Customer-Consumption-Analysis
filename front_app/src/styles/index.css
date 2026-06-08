@@ -1,0 +1,36 @@
+/* styles/index.css */
+/* Auth */
+@import './auth/signup.css';
+@import './auth/login.css';
+@import './auth/changePasswordModal.css';
+@import './auth/codeInput.css';
+@import './auth/expired.css';
+@import './auth/signoutModal.css';
+
+/* Layout */
+@import './layout/sidebar.css';
+@import './layout/mainContent.css';
+@import './layout/pageTitle.css';
+@import './layout/logo.css';
+@import './layout/avatar.css';
+@import './layout/profile.css';
+
+/* utils */
+@import './utils/snackbar.css';
+@import './utils/spinner.css';
+@import './utils/notifications.css';
+@import './utils/searchBar.css';
+@import './utils/inviteButton.css';
+@import './utils/addButton.css';
+@import './utils/deleteLogsButton.css';
+@import './utils/noFoundCard.css';
+
+/* Modals */
+@import './modals/modalGreen.css';
+@import './modals/modalRed.css';
+
+/* Features */
+@import './features/storeDashboard.css';
+@import './features/userManagement.css';
+@import './features/managementTable.css';
+@import './features/cameraStream.css';

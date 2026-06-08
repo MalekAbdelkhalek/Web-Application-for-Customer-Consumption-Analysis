@@ -1,0 +1,132 @@
+.management-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1400px;
+}
+
+.management-table {
+  padding: 24px;
+  width: fit-content;        /* ✅ Match table width */
+  max-width: 100%;           /* ✅ Prevent overflow */
+  margin: 40px auto;         /* ✅ Center horizontally */
+  overflow-x: auto;   
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 2.5rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.management-table thead {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+}
+
+.management-table th {
+  padding: 16px 12px;
+  text-align: left;
+  color: rgb(0, 0, 0);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.management-table th:first-child {
+  padding-left: 24px;
+}
+
+.management-table th:last-child {
+  padding-right: 24px;
+}
+
+.management-table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.management-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.management-table tbody tr:hover {
+  background-color: #f9f9f9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.management-table td {
+  padding: 16px 12px;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.management-table td:first-child {
+  padding-left: 24px;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.management-table td:last-child {
+  padding-right: 24px;
+}
+
+.edit-icon-UM, .delete-icon {
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.edit-icon-UM {
+  color: #006e09;
+}
+
+.edit-icon-UM:hover {
+  color: #004d08;
+  background-color: rgba(0, 110, 9, 0.1);
+  transform: scale(1.1);
+}
+
+.delete-icon {
+  color: #890000;
+}
+
+.delete-icon:hover {
+  color: #670000;
+  background-color: rgba(137, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+/* Zebra striping for better readability */
+.management-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.management-table tbody tr:nth-child(even):hover {
+  background-color: #f5f5f5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .management-table {
+    border-radius: 8px;
+  }
+  
+  .management-table th,
+  .management-table td {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+  }
+  
+  .management-table th:first-child,
+  .management-table td:first-child {
+    padding-left: 16px;
+  }
+  
+  .management-table th:last-child,
+  .management-table td:last-child {
+    padding-right: 16px;
+  }
+}

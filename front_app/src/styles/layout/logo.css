@@ -1,0 +1,59 @@
+.logo-image-container {
+  position: fixed;  /* fixed or absolute depending on layout */
+  top: 20px;        /* adjust vertical position */
+  right: 20px;      /* right side with some spacing */
+  width: 150px;     /* adjust size */
+  max-height: 100%;
+  z-index: 1000;    /* make sure it’s on top */
+}
+.logo-image-container-auth {
+  display: flex;
+  justify-content: space-between; /* logo left, button right */
+  align-items: center;            /* vertical alignment */
+  margin-bottom: 20px;            /* spacing below header */
+}
+
+.logo-image-container-auth img {
+  width: 120px; /* adjust as needed */
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow:
+    0 0 15px 5px rgba(151, 123, 0, 0.6),
+    2px 8px 15px rgba(156, 130, 0, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+@media (max-width: 1300px) {
+  .logo-image-container {
+    display: none;
+  }
+}
+
+.logo-image-container img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  /* stronger shadow with glow effect */
+  box-shadow:
+    0 0 15px 5px rgba(151, 123, 0, 0.6), /* glow */
+    2px 8px 15px rgba(156, 130, 0, 0.3);  /* shadow */
+  transition: box-shadow 0.3s ease;
+}
+
+.logo-image-container img:hover {
+  box-shadow:
+    0 0 25px 8px rgba(151, 123, 0, 0.6), /* stronger glow */
+    3px 10px 20px rgba(156, 130, 0, 0.3);
+  cursor: pointer;
+}
+
+
+.logo-image-container-auth img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 2px 8px 12px rgba(8, 0, 156, 0.15);
+}

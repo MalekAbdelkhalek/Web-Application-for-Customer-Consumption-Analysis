@@ -1,0 +1,45 @@
+.layout {
+  display: flex;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+}
+
+.management,
+.management-tech {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-x: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  background: transparent; /* Make sure it’s transparent so ::before is visible */
+  z-index: 1; /* Ensure it's above ::before */ 
+  
+}
+
+.management::before,
+.management-tech::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 30;
+  width: 100%; /* extend beyond width */
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px);
+  opacity: 1;
+  z-index: -1;
+  pointer-events: none; /* So background doesn’t block interaction */
+}
+
+/* override background for each */
+.management::before {
+  background-image: url('../../assets/images/PDG de Magasin.png');
+}
+
+.management-tech::before {
+  background-image: url('../../assets/images/techM.png'); /* 👈 replace with your image */
+}
+

@@ -1,0 +1,71 @@
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ddc061;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  color:#000000;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.2); /* Changed to 90% opaque */
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(5px); /* Adds a subtle blur effect to elements behind */
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #ddc061;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+  background-color: rgba(255, 255, 255, 0.4); /* Slightly more opaque when focused */
+}
+
+.search-container input:focus + .search-icon {
+  color: #4CAF50;
+}
+
+.search-container input::placeholder {
+  color: #2d2300;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* Animation for when input is focused */
+@keyframes searchFocus {
+  0% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+  }
+}
+
+.search-container input:focus {
+  animation: searchFocus 0.3s ease forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .search-container {
+    max-width: 100%;
+    margin: 0 1rem;
+  }
+  
+  .search-container input {
+    padding: 12px 16px 12px 44px;
+  }
+}

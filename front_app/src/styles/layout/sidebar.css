@@ -1,0 +1,178 @@
+.sidebar {
+  width: 300px;
+  height: 100vh; /* Full height */
+  background: #ffffff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box; /* ensure padding inside */
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem; /* push content down a bit */
+}
+
+.sidebar .avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;     /* Circle shape */
+  object-fit: cover;      /* Fit image nicely */
+  display: block;
+  margin-bottom: 1rem;
+  border: none;           /* Remove the solid border */
+  box-shadow: 0 0 12px 4px rgba(0, 5, 101, 0.4); /* Blur effect */
+}
+
+.sidebar h2 {
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 800;
+  color: #162745;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.sidebar h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+  border-radius: 2px;
+}
+
+.sidebar h2::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 4px;
+  background: linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 100%);
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  width: 110%;
+  margin-top: 7rem;
+  margin-left: -1rem;
+}
+
+.sidebar nav li {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  color: #767676;
+  transition: background 0.2s;
+}
+
+.sidebar nav li.active{
+  background-color: #dbdbdb;
+  color: #00679f;
+}
+.sidebar nav li:hover {
+  background-color: #d0ebff;
+  color: #00456b;
+}
+
+.sidebar-actions {
+  width: 100%;
+  padding: 1rem 0;
+  border-top: 1px solid #e0e0e0; /* Optional separator line */
+}
+
+.sidebar-action {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  margin-left: 1.5rem;
+  color: #767676;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.sidebar-action:hover {
+  color: #a00;
+}
+
+.sidebar-action svg {
+  margin-right: 8px;
+}
+
+.language-toggle { margin-top: 8px; }
+.lang-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 3px solid #e5e7eb;
+  background: #f8fafc;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.lang-btn:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+.lang-text { flex: 1; }
+
+.sidebar-content nav ul li:last-child {
+  /* Button base styling */
+  border-radius: 6px;
+  margin: 45px 8px 0 8px;
+  padding: 10px 12px;
+  transition: all 0.3s ease;
+  color: #333;
+  font-weight: 500;
+}
+
+.sidebar-content nav ul li:last-child:hover {
+  background: white;
+  transform: translateY(-1px);
+  cursor: pointer;
+}
+
+.sidebar-content nav ul li:last-child span {
+  font-size: 18px !important;
+  margin-right: 8px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+  transition: transform 0.2s ease;
+}
+
+.sidebar-content nav ul li:last-child:hover span {
+  transform: scale(1.1);
+}
+
+/* If you want to add a subtle animation when language changes */
+@keyframes languageChange {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.sidebar-content nav ul li:last-child.changing {
+  animation: languageChange 0.4s ease;
+}

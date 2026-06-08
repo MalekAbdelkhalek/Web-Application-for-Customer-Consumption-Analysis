@@ -1,0 +1,156 @@
+.modal-confirm {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalC {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: auto;
+  max-width: 500px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: scaleIn 0.3s ease;
+  position: relative;
+  text-align: center;
+  border-top: 6px solid #e53e3e;
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modalC::before {
+  content: '⚠️';
+  font-size: 2.5rem;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modalC p {
+  margin: 0.5rem 0 2rem 0;
+  color: #4a5568;
+  font-size: 1rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.modalC strong {
+  color: #2d3748;
+  background: #fff5f5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  max-width: 100%;
+  word-break: break-word; /* Changed from break-all */
+  hyphens: auto; /* Allows hyphenation when needed */
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.modal-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.modal-confirm-actions button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.modal-confirm-actions button:first-child {
+  background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+  color: white;
+  box-shadow: 0 4px 8px rgba(229, 62, 62, 0.3);
+}
+
+.modal-confirm-actions button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(229, 62, 62, 0.4);
+  background: linear-gradient(135deg, #c53030 0%, #9b2c2c 100%);
+}
+
+.modal-confirm-actions button:last-child {
+  background: #f7f7f7;
+  color: #718096;
+  border: 2px solid #e2e8f0;
+}
+
+.modal-confirm-actions button:last-child:hover {
+  background: #e2e8f0;
+  color: #4a5568;
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .modal-confirm {
+    padding: 10px;
+  }
+  
+  .modalC {
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .modalC::before {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    top: -25px;
+  }
+  
+  .modalC p {
+    font-size: 1rem;
+  }
+  
+  .modal-confirm-actions {
+    flex-direction: column;
+  }
+  
+  .modal-confirm-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,16 @@
+.invite {
+  font-weight: 600;
+  cursor: pointer;
+  color: #1d4ed8;
+  text-decoration: underline;
+  transition: all 0.2s ease;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.invite:hover {
+  color: #1e40af;
+  background-color: rgba(29, 78, 216, 0.1);
+  text-decoration: none;
+}
+

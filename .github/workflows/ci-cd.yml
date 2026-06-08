@@ -1,0 +1,96 @@
+name: CI/CD Pipeline Django + MongoDB + React
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      mongo:
+        image: mongo:8.0.10
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      # Checkout du code
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # ====== BACKEND DJANGO ======
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11.9"
+
+      - name: Install backend dependencies
+        run: |
+          cd auth_project
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django tests
+        env:
+          DJANGO_SETTINGS_MODULE: auth_project.settings  
+          MONGO_URL: mongodb://localhost:27017/test_db 
+        run: |
+          cd auth_project
+          python manage.py test
+        
+      # ====== FRONTEND REACT ======
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18.16.1'
+
+      - name: Install frontend dependencies
+        run: |
+          cd front_app
+          npm install
+
+      - name: Run React tests
+        run: |
+          cd front_app
+          npm test -- --watchAll=false
+      
+      # ===== E2E (CYPRESS) =====
+      - name: Start Django backend (test mode)
+        run: |
+          cd auth_project
+          python manage.py runserver --settings=auth_project.settings_test &
+        env:
+          DJANGO_SETTINGS_MODULE: auth_project.settings_test
+          MONGO_URL: mongodb://localhost:27017/demodatabase_test
+
+      - name: Wait for Django backend to start
+        run: sleep 5  # give backend a moment to be ready
+
+      - name: Seed test data
+        run: |
+          cd auth_project
+          python manage.py seed_test_data --settings=auth_project.settings_test
+
+      - name: Start React frontend
+        run: |
+          cd front_app
+          npm start &
+        env:
+          CI: true
+
+      - name: Sleep before Cypress
+        run: sleep 10  # wait for frontend to start
+
+      - name: Run Cypress E2E tests (headless)
+        run: |
+          cd front_app
+          npx cypress run
+
